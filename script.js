@@ -11,7 +11,7 @@
 //--  
 
 
-console.log("Welcome to PureQuality.xyz");
+console.log("Welcome to PureQuality.");
 
 
 // MOBILE NAVIGATION
