@@ -97,8 +97,11 @@ content="Explore my creative work, projects and skills.">
 
             <p>
                 I enjoy exploring creativity, design and
-                technology. I'm passionate about developing
-                <mark>new skills</mark> and bringing ideas to life.
+                technology. I'm passionate about developing new
+                <mark><span class="hover-sound" 
+                data-sound="audio/skills.wav" 
+                data-volume="0.5" 
+                data-loop="false">skills</span></mark> and bringing ideas to life.
 
                 This portfolio is where I showcase my
                 journey and creative projects.
@@ -396,7 +399,69 @@ window.addEventListener("keydown", (e) => {
 </script>
 </div>
 
-    <!-- Contact Section -->   
+<!-- Audio Trigger Test -->
+<section class="easter-egg" id="easter-egg">
+
+  <style>
+    .hover-sound {
+      text-decoration: underline dotted;
+      cursor: pointer;
+      color: #a78bfa;
+    }
+    .hover-sound:hover {
+      background-color: #eef6ff;
+    }
+  </style>
+
+
+<!-- Example -->
+<!--
+
+  <p>
+    Hover over 
+    <span class="hover-sound" 
+        data-sound="audio/skills.wav" 
+          data-volume="0.5" 
+          data-loop="false">this word</span> 
+    to play a sound once at 50% volume.
+  </p>
+
+  -->
+    <script>
+    const elements = document.querySelectorAll('.hover-sound');
+
+    elements.forEach(el => {
+    const audio = new Audio(el.dataset.sound);
+  
+    // Set volume (0.0 to 1.0)
+    audio.volume = parseFloat(el.dataset.volume) || 1.0;
+  
+    // Set loop (true or false)
+    audio.loop = el.dataset.loop === 'true';
+
+    // Play when cursor enters
+    el.addEventListener('mouseenter', () => {
+    audio.currentTime = 0; // Restart from beginning if hovered again
+    audio.play().catch(err => {
+      console.warn('Audio playback blocked until user interacts with the page:', err);
+    });
+  });
+
+  // Only stop on mouseleave if it's set to loop (otherwise it plays to the end)
+  if (audio.loop) {
+    el.addEventListener('mouseleave', () => {
+      audio.pause();
+      audio.currentTime = 0;
+    });
+  }
+});
+  </script>
+
+</div>
+</section>
+
+
+<!-- Contact Section -->   
 <!--
 <section class="contact" id="contact">
 
