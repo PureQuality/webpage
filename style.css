@@ -215,6 +215,10 @@ footer {
         grid-template-columns: 1fr;
     }
 
+    .easteregg {
+        grid-template-columns: 1fr;
+    }
+
 }
 
 /* MOBILE MENU BUTTON */
@@ -566,7 +570,7 @@ footer {
 }
 
 /* EASTER EGGS */
-/*
+
 .ee-typing {
   font-size: 1.5rem;
   font-family: monospace;
@@ -608,7 +612,7 @@ footer {
 }
 
 .easteregg:hover {
-    transform: translateY(-8px);
+    transform: none;
     border-color: #a78bfa;
     box-shadow: 0 10px 30px rgba(167, 139, 250, 0.1);
 }
@@ -622,7 +626,7 @@ footer {
     color: #999999;
 }
 
-*/
+
 
 /* SOCIAL LINKS */
 
